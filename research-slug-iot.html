@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slug Monitoring with IoT Systems | Research | PAIC</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .figure-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      align-items: start;
+    }
+    .figure-pair img { width: 100%; height: auto; }
+    @media (max-width: 600px) {
+      .figure-pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a class="nav-brand" href="index.html">
+        <img src="images/logo.jpg" alt="PAIC Logo" />
+        <span class="nav-brand-text">Precision Agriculture<br>Innovation Center</span>
+      </a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== BREADCRUMB ===== -->
+  <div class="breadcrumb">
+    <div class="container">
+      <a href="index.html">Home</a>
+      <span>&rsaquo;</span>
+      <a href="research.html">Research</a>
+      <span>&rsaquo;</span>
+      Slug Monitoring with IoT Systems
+    </div>
+  </div>
+
+  <!-- ===== PROJECT PAGE ===== -->
+  <section class="section">
+    <div class="container">
+
+      <h1 style="font-size:2rem; color:var(--green-dark); margin-bottom:1.5rem;">
+        Slug Monitoring with IoT Systems
+      </h1>
+
+      <!-- Banner -->
+      <div class="project-banner" style="background: url('images/slug-banner.jpeg') center/cover no-repeat;"></div>
+
+      <!-- Body -->
+      <div class="project-body">
+        <div class="project-text">
+          <h2>Background</h2>
+          <p>Slugs are one of the major pests causing significant seed yield losses in grass and legume seed production in Oregon's Willamette Valley. Chemical baits are costly and vary in efficacy, and they work best when slugs are actively feeding above ground. Growers commonly rely on general rules of thumb: slugs are mainly active at night, when relative humidity is high, temperatures range between 40 and 70&deg;F, moisture is ample, and wind is below 5 mph. However, microclimate differences within a field affect slug presence and behavior, and growers have no practical way to know when slugs are actually active before or after baiting.</p>
+
+          <h2>Objectives</h2>
+          <p>This project investigates whether self-customized, low-cost imaging and environmental sensing systems can monitor and predict slug activity. We hypothesize that slug activity in grass seed fields responds to short-term changes in weather, and that continuous field imaging can capture these responses and help predict periods of high slug activity. The project has three objectives:</p>
+          <ol style="list-style:decimal; padding-left:1.5rem; color:var(--gray-mid); font-size:0.925rem; margin-bottom:1rem;">
+            <li>Develop low-cost imaging and environmental sensing systems for continuous collection of slug activity and on-site environmental data in field conditions</li>
+            <li>Count and track slugs in the collected images using computer vision algorithms</li>
+            <li>Identify the environmental variables that drive slug activity in grass seed crops</li>
+          </ol>
+
+          <h2>Low-Cost IoT Sensing Systems</h2>
+          <p><strong>Slug imaging station (about $350 per unit).</strong> Each station uses a night-vision camera controlled by a Raspberry Pi, with a timer that sets the imaging interval. The electronics are enclosed in a custom 3D-printed case mounted on a tripod, with LEDs for night illumination. Images are stored onboard and copied out weekly.</p>
+
+          <figure class="project-figure">
+            <img src="images/slug-imaging-station.jpg" style="max-width:480px; margin:0 auto;" alt="Slug imaging station showing the 3D-printed case, internal electronics, and tripod deployment in a field" />
+            <figcaption>The slug imaging station: custom 3D-printed enclosure (left), internal camera, timer, and microcontroller (center), and field deployment on a tripod (right).</figcaption>
+          </figure>
+
+          <p><strong>Weather station (about $200 per unit).</strong> Controlled by an ESP32 microcontroller with Wi-Fi and cellular connectivity, each weather station measures air temperature, relative humidity, solar radiation, wind speed, vapor pressure, and precipitation. A web dashboard shows system status and live weather data, and the station is designed to push weather-based treatment scheduling to users.</p>
+
+          <figure class="project-figure">
+            <img src="images/slug-weather-station.jpg" style="max-width:480px; margin:0 auto;" alt="Field weather station with anemometer, rain gauge, sensors, and a phone dashboard showing live weather data" />
+            <figcaption>The on-site weather station and its mobile monitoring dashboard.</figcaption>
+          </figure>
+
+          <h2>Field Deployment</h2>
+          <p>From October to December 2025, we deployed 24 imaging nodes and six weather stations in six conventionally tilled tall fescue seed production fields across the Willamette Valley: three in Washington County (North Valley) and three in Linn and Benton Counties (South Valley). Each node captured an image every 2&ndash;3 minutes from about 3 ft above the ground, covering a 2.5 &times; 3 ft area. In total, the systems collected <strong>246,627 images</strong> in the first season.</p>
+
+          <h2>Year 1 Findings</h2>
+          <p>We manually annotated all images from one site (about 53,000 images) and identified <strong>194 distinct slugs across 3,577 frames</strong>. Slugs could be identified in both day and night images.</p>
+
+          <figure class="project-figure">
+            <video controls playsinline preload="metadata" style="width:100%; height:auto;">
+              <source src="images/slug-video.webm" type="video/webm" />
+              <source src="images/slug-video.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <figcaption>Video example of slug monitoring in the field.</figcaption>
+          </figure>
+
+          <p>Relating slug presence to weather at this site showed that:</p>
+          <ul style="list-style:disc; padding-left:1.5rem; color:var(--gray-mid); font-size:0.925rem; margin-bottom:1rem;">
+            <li><strong>Season mattered most.</strong> No slugs were seen in October, 8&ndash;19% of 30-minute windows had slugs in November, and 36&ndash;38% in December. Season explained more of the variation in slug activity than all weather variables combined.</li>
+            <li><strong>Slugs were active day and night.</strong> Slugs were seen two to three times more often at night, but they were also active during the day and at temperatures as low as 36&deg;F.</li>
+            <li><strong>Rain and humidity had specific effects.</strong> At night, activity was highest when no rain had fallen in the previous 6 hours and dropped after rain. During the day, activity was lowest in drier air (RH &lt; 85%) and at temperatures above 55&deg;F. Wind speed showed no clear standalone effect.</li>
+          </ul>
+
+          <figure class="project-figure">
+            <img src="images/slug-activity-season.jpeg" alt="Bar chart of the percentage of 30-minute windows with at least one slug, by week from October 18 to December 19" />
+            <figcaption>Percentage of 30-minute windows with at least one slug, by weekly visit (Oct&ndash;Dec 2025).</figcaption>
+          </figure>
+
+          <figure class="project-figure">
+            <img src="images/slug-weather-effects.png" alt="Charts of slug activity by weather class for night and day: air temperature, relative humidity, vapor pressure deficit, wind speed, recent rain, and temperature change" />
+            <figcaption>Percentage of 30-minute windows with at least one slug by weather class, night vs. day (95% confidence intervals).</figcaption>
+          </figure>
+
+          <p>Note: These observations come from one site in one season and need to be confirmed with more data.</p>
+
+          <h2>2026 Season: Improved Systems</h2>
+          <p>Lessons from the first season led to several system upgrades: brighter, fully waterproof RGB LEDs for night illumination; 
+            cameras and lights mounted closer to the ground for higher image resolution; 
+            standalone data loggers and real-time clocks so weather data can be matched to each image frame; 
+            and a soil moisture sensor at each site. 
+            The improved systems, with five imaging nodes and one weather station per field, 
+            have been collecting data since October 5, 2026, with clearly improved image quality and continuous weather records.</p>
+
+          <figure class="project-figure">
+            <div class="figure-pair">
+              <img src="images/slug-2026-day.jpeg" alt="Daytime image from the improved 2026 imaging node" />
+              <img src="images/slug-2026-night.jpeg" alt="Nighttime image from the improved 2026 imaging node under RGB illumination" />
+            </div>
+            <figcaption>Example images from the improved imaging nodes during the day (left) and at night under RGB illumination (right).</figcaption>
+          </figure>
+
+          <h2>Project Sponsors</h2>
+          <ul style="list-style:disc; padding-left:1.5rem; color:var(--gray-mid); font-size:0.925rem; margin-bottom:1rem;">
+            <li>Oregon Grass Seed Commissions (OGSC)</li>
+            <li>OSU Agricultural Research Foundation (ARF)</li>
+          </ul>
+          <p>We thank the farmers who granted access to their fields for data collection.</p>
+        </div>
+
+        <aside class="project-sidebar">
+          <h4>Key Details</h4>
+          <ul>
+            <li><strong>Focus Crop:</strong> Grass seed (tall fescue)</li>
+            <li><strong>Methods:</strong> Low-cost IoT imaging, environmental sensing, computer vision</li>
+            <li><strong>Period:</strong> 2025&ndash;2027</li>
+            <li><strong>Status:</strong> Active</li>
+          </ul>
+
+          <h4 style="margin-top:1.25rem;">Team</h4>
+          <ul>
+            <li>Dr. Jing Zhou (PI)</li>
+            <li>Dr. Rory Mc Donnell</li>
+            <li>Dr. Christy Tanner</li>
+            <li>Dr. Hana You</li>
+            <li>Ameyassh Nagarajan</li>
+            <li>Henry Dalrymple</li>
+          </ul>
+
+          <h4 style="margin-top:1.25rem;">Related Links</h4>
+          <ul>
+            <li><a href="research.html">All Research Projects</a></li>
+            <li><a href="publications.html">Publications</a></li>
+          </ul>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Precision Agriculture Innovation Center</h4>
+          <address>
+            Department of Crop and Soil Science<br>
+            Oregon State University<br>
+            Corvallis, Oregon 97331
+          </address>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>
+            Dr. Jing Zhou, Ph.D.<br>
+            Assistant Professor, Precision Agriculture Specialist<br>
+            <a href="mailto:jing.zhou@oregonstate.edu">jing.zhou@oregonstate.edu</a><br>
+            Office: 153A Crop Science Bldg
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Precision Agriculture Innovation Center, Oregon State University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
